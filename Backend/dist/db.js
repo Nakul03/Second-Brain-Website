@@ -35,7 +35,8 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.contentModel = exports.LinkModel = exports.userModel = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
-mongoose_1.default.connect("");
+const config_1 = require("./config");
+mongoose_1.default.connect(config_1.MONGO_URI);
 const userSchema = new mongoose_1.Schema({
     username: { type: String, unique: true },
     password: String,

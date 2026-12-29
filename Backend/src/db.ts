@@ -1,6 +1,8 @@
 import mongoose, {model,  Schema} from "mongoose";
 
-mongoose.connect("")
+import { MONGO_URI } from "./config";
+
+mongoose.connect(MONGO_URI)
 
 const userSchema = new Schema({
     username: { type: String, unique: true},
